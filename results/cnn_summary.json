@@ -1,0 +1,6 @@
+{
+    "model": "Custom CNN",
+    "epochs": 4,
+    "best_val_accuracy": 0.9445977210998535,
+    "training_time_seconds": 5019.790881872177
+}
