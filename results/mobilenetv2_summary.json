@@ -1,0 +1,9 @@
+{
+    "model": "MobileNetV2",
+    "method": "Frozen Feature Extraction",
+    "epochs": 10,
+    "best_val_accuracy": 0.9949425458908081,
+    "feature_extraction_time_seconds": 1191.8567249774933,
+    "classifier_training_time_seconds": 47.9164605140686,
+    "training_time_seconds": 1239.773185491562
+}
