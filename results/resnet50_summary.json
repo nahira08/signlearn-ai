@@ -1,0 +1,9 @@
+{
+    "model": "ResNet50",
+    "method": "Frozen Feature Extraction",
+    "epochs": 10,
+    "best_val_accuracy": 0.9980459809303284,
+    "feature_extraction_time_seconds": 4231.245077133179,
+    "classifier_training_time_seconds": 61.98997378349304,
+    "training_time_seconds": 4293.235050916672
+}
