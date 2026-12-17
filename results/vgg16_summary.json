@@ -1,0 +1,9 @@
+{
+    "model": "VGG16",
+    "method": "Frozen Feature Extraction",
+    "epochs": 8,
+    "best_val_accuracy": 0.9944827556610107,
+    "feature_extraction_time_seconds": 10477.756290197372,
+    "classifier_training_time_seconds": 38.503745317459106,
+    "training_time_seconds": 10516.260035514832
+}

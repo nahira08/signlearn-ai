@@ -1,0 +1,7 @@
+{
+    "model": "ResNet50",
+    "filename": "resnet50_model.keras",
+    "validation_accuracy": 0.9980459809303284,
+    "test_accuracy": 0.9972413793103448,
+    "f1_score": 0.9972418707062508
+}
