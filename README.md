@@ -1,6 +1,7 @@
 # 🤟 SignLearn AI
 ### Deep Learning-Based American Sign Language Alphabet Recognition for Interactive Learning
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://signlearn-ai.streamlit.app/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-API-red?logo=keras&logoColor=white)](https://keras.io/)
@@ -57,7 +58,7 @@ Learning a new sign language requires repeated practice and visual feedback. Thi
 
 - **Developer:** Nur Aini
 - **Student ID (NIM):** 202410370110381
-- **Course:** Machine Learning (Class 3I)
+- **Course:** Machine Learning 
 - **Institution:** Universitas Muhammadiyah Malang
 - **Project Type:** Final Practical Examination (UAP)
 - **Theme:** Education
@@ -475,7 +476,7 @@ The selected model information is stored in [`results/best_model.json`](results/
 
 ## 🎨 Key Features
 
-The Streamlit application is designed around six pages. Local functional testing and public deployment status should be verified before release.
+The Streamlit application is organized into six pages and is deployed on Streamlit Community Cloud. End-to-end functional testing of all features is recommended.
 
 ### 🏠 Home
 
@@ -659,12 +660,22 @@ The notebooks use KaggleHub's dataset cache; the original dataset is not intende
 
 ## 🌐 Live Demo
 
-**Deployment status:** Public Streamlit Community Cloud URL has not yet been confirmed.
+### 🚀 Try SignLearn AI Online
 
-- Local demo: `http://localhost:8501` (after starting Streamlit locally).
-- Public demo: to be added after successful deployment and verification.
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://signlearn-ai.streamlit.app/)
 
-<!-- Replace the public demo status with a verified URL and optionally add the Streamlit app badge after deployment. -->
+**Public demo:** [SignLearn AI — Interactive Learning Platform](https://signlearn-ai.streamlit.app/)
+
+The app is hosted on Streamlit Community Cloud. Open the demo to explore ASL alphabet recognition, learning examples, practice quizzes, and model analytics without installing Python locally.
+
+- Four selectable deep learning models for image recognition.
+- Image upload and still-image camera capture.
+- Interactive ASL alphabet learning and practice.
+- Model comparison and evaluation visualizations.
+
+**Local demo:** `http://localhost:8501` (after starting Streamlit locally).
+
+Cloud startup time and model availability may depend on hosting resources. The application is an educational prototype, not a complete ASL interpreter.
 
 ---
 
@@ -837,7 +848,7 @@ A software license for this repository has not yet been confirmed. Refer to the 
 
 - **Repository:** [SignLearn AI on GitHub](https://github.com/nahira08/signlearn-ai)
 - **Dataset:** [ASL Alphabet on Kaggle](https://www.kaggle.com/datasets/grassknoted/asl-alphabet)
-- **Live Demo:** to be added after deployment.
+- **Live Demo:** [SignLearn AI on Streamlit Cloud](https://signlearn-ai.streamlit.app/)
 - **Developer:** [Nur Aini — GitHub](https://github.com/nahira08)
 
 ---
