@@ -11,9 +11,7 @@ import pandas as pd
 from pathlib import Path
 from PIL import Image, ImageOps
 
-# ==========================================
-# PAGE CONFIGURATION
-# ==========================================
+# Page Configuration
 
 st.set_page_config(
     page_title="SignLearn AI",
@@ -22,9 +20,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ==========================================
-# PROJECT PATH
-# ==========================================
+# Project Path
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
@@ -54,9 +50,7 @@ STATIC_LETTERS = [
 
 CONFIDENCE_THRESHOLD = 0.70
 
-# ==========================================
-# LOAD PROJECT INFORMATION
-# ==========================================
+# Load Project Information
 
 try:
     with open(MODELS_DIR / "class_names.json") as file:
@@ -75,11 +69,9 @@ except FileNotFoundError as error:
 
 DEFAULT_MODEL = BEST_MODEL["model"]
 
-# ==========================================
-# CUSTOM CSS
-# ==========================================
+# Custom Css
 
-st.markdown("""
+st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
 
@@ -123,7 +115,7 @@ h3 {
     font-weight: 700 !important;
 }
 
-p, li, label, div, span {
+.stMarkdown p, .stMarkdown li {
     font-size: 0.98rem;
     color: #4B5563;
 }
@@ -140,7 +132,7 @@ p, li, label, div, span {
 .hero h1 {
     font-family: 'Space Grotesk', sans-serif !important;
     color: white !important;
-    font-size: 3rem !important;
+    font-size: clamp(1.9rem, 4vw, 3rem) !important;
     font-weight: 700 !important;
     margin-bottom: 14px;
     line-height: 1.08;
@@ -207,7 +199,8 @@ p, li, label, div, span {
 
 .prediction-letter {
     font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 6rem;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    overflow-wrap: anywhere;
     font-weight: 700;
     line-height: 1.1;
     color: #7C3AED;
@@ -341,11 +334,9 @@ div[data-baseweb="select"] span {
 }
 
 </style>
-""", unsafe_allow_html=True)
+""")
 
-# ==========================================
-# MODEL LOADING
-# ==========================================
+# Model Loading
 
 @st.cache_resource(max_entries=1)
 def load_model(model_name):
@@ -363,9 +354,7 @@ def load_model(model_name):
 
     return model, threading.Lock()
 
-# ==========================================
-# IMAGE PREPROCESSING
-# ==========================================
+# Image Preprocessing
 
 def preprocess_image(image):
     image = ImageOps.exif_transpose(image)
@@ -388,9 +377,7 @@ def preprocess_image(image):
 
     return image_array
 
-# ==========================================
-# PREDICTION FUNCTION
-# ==========================================
+# Prediction Function
 
 def predict_image(image, model_name):
     model, lock = load_model(model_name)
@@ -419,9 +406,7 @@ def predict_image(image, model_name):
 
     return predicted_class, confidence, probabilities
 
-# ==========================================
-# IMAGE INPUT
-# ==========================================
+# Image Input
 
 def get_image_input(key):
     input_method = st.radio(
@@ -456,12 +441,10 @@ def get_image_input(key):
 
     return None
 
-# ==========================================
-# SIDEBAR NAVIGATION
-# ==========================================
+# Sidebar Navigation
 
 with st.sidebar:
-    st.markdown("""
+    st.html("""
     <div style="padding-top: 4px; padding-bottom: 10px;">
         <div style="
             font-family: 'Space Grotesk', sans-serif;
@@ -480,7 +463,7 @@ with st.sidebar:
             Learn. Recognize. Connect.
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.divider()
 
@@ -517,12 +500,10 @@ with st.sidebar:
         "https://github.com/nahira08/signlearn-ai"
     )
 
-# ==========================================
-# HOME PAGE
-# ==========================================
+# Home Page
 
 if page == "Home":
-    st.markdown("""
+    st.html("""
     <div class="hero">
         <div class="eyebrow">
             AI-POWERED LEARNING PLATFORM
@@ -539,15 +520,15 @@ if page == "Home":
             recognition, and hands-on practice.
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric("Training Dataset", "87,000")
+    col1.metric("Dataset Images", "87,000")
     col2.metric("Gesture Classes", len(CLASSES))
     col3.metric("Deep Learning Models", len(MODEL_FILES))
     col4.metric(
-        "Best Model Test Accuracy",
+        "Best Test Accuracy",
         f"{BEST_MODEL['test_accuracy']:.2%}"
     )
 
@@ -591,13 +572,13 @@ if page == "Home":
 
     for index, (icon, title, description) in enumerate(features):
         with columns[index % 2]:
-            st.markdown(f"""
+            st.html(f"""
             <div class="feature-card">
                 <div class="feature-icon">{icon}</div>
                 <h3>{title}</h3>
                 <p>{description}</p>
             </div>
-            """, unsafe_allow_html=True)
+            """)
 
     st.header("Powered by Deep Learning")
 
@@ -614,9 +595,7 @@ if page == "Home":
         "sign language translation system."
     )
 
-# ==========================================
-# RECOGNITION PAGE
-# ==========================================
+# Recognition Page
 
 elif page == "Recognition":
     st.title("AI Gesture Recognition")
@@ -692,7 +671,7 @@ elif page == "Recognition":
                     "space": "Space"
                 }.get(label, label)
 
-                st.markdown(f"""
+                st.html(f"""
                 <div class="prediction-card">
                     <div class="prediction-label">
                         Predicted Class
@@ -701,7 +680,7 @@ elif page == "Recognition":
                         {display_label}
                     </div>
                 </div>
-                """, unsafe_allow_html=True)
+                """)
 
                 st.metric("Confidence", f"{confidence:.2%}")
                 st.progress(confidence)
@@ -744,9 +723,7 @@ elif page == "Recognition":
                 "Recognize Gesture to begin."
             )
 
-# ==========================================
-# LEARN ASL PAGE
-# ==========================================
+# Learn Asl Page
 
 elif page == "Learn ASL":
     st.title("Learn ASL Alphabet")
@@ -777,7 +754,7 @@ elif page == "Learn ASL":
             )
 
     with right:
-        st.markdown(f"""
+        st.html(f"""
         <div class="prediction-card">
             <div class="prediction-label">
                 Letter of the Alphabet
@@ -786,16 +763,16 @@ elif page == "Learn ASL":
                 {selected_letter}
             </div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
-        st.markdown('<div class="custom-section-title">Practice Letter ' + selected_letter + '</div>', unsafe_allow_html=True)
+        st.html('<div class="custom-section-title">Practice Letter ' + selected_letter + '</div>')
 
-        st.markdown("""
+        st.html("""
         <div class="custom-subtext">
             Observe the hand position and finger configuration shown in the example.<br><br>
             Try reproducing the gesture using the Recognition or Practice Quiz page.
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
         if selected_letter in ["J", "Z"]:
             st.warning(
@@ -836,9 +813,7 @@ elif page == "Learn ASL":
         "by Akash Nagaraj (grassknoted), Kaggle."
     )
 
-# ==========================================
-# PRACTICE QUIZ PAGE
-# ==========================================
+# Practice Quiz Page
 
 elif page == "Practice Quiz":
     st.title("Practice Your ASL Skills")
@@ -889,7 +864,7 @@ elif page == "Practice Quiz":
 
     target = st.session_state.quiz_letter
 
-    st.markdown(f"""
+    st.html(f"""
     <div class="prediction-card">
         <div class="prediction-label">
             Show This Letter
@@ -899,7 +874,7 @@ elif page == "Practice Quiz":
         </div>
         <p>Perform the corresponding ASL gesture.</p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     with st.expander("Need a hint?"):
         hint_path = ASSETS_DIR / f"{target}.jpg"
@@ -1014,9 +989,7 @@ elif page == "Practice Quiz":
         "AI feedback is an approximate learning aid."
     )
 
-# ==========================================
-# MODEL ANALYTICS PAGE
-# ==========================================
+# Model Analytics Page
 
 elif page == "Model Analytics":
     st.title("Model Performance Analytics")
@@ -1173,19 +1146,17 @@ elif page == "Model Analytics":
         "batched processing time."
     )
 
-# ==========================================
-# ABOUT PAGE
-# ==========================================
+# About Page
 
 elif page == "About":
     st.title("About SignLearn AI")
 
-    st.markdown("""
+    st.html("""
     <div class="info-chip">Deep Learning</div>
     <div class="info-chip">ASL Alphabet</div>
     <div class="info-chip">Interactive Learning</div>
     <div class="info-chip">Computer Vision</div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.markdown("""
     ### Project Overview
@@ -1245,13 +1216,11 @@ elif page == "About":
         "purposes and is not a complete ASL interpreter."
     )
 
-# ==========================================
-# FOOTER
-# ==========================================
+# Footer
 
-st.markdown("""
+st.html("""
 <div class="footer">
     SignLearn AI © 2026 · Developed by Nur Aini<br>
     Machine Learning Final Project
 </div>
-""", unsafe_allow_html=True)
+""")
