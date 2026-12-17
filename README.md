@@ -829,7 +829,11 @@ Project responsibilities include data analysis and preprocessing, training and e
 
 ## 📝 License
 
-A software license for this repository has not yet been confirmed. Refer to the original [ASL Alphabet dataset page](https://www.kaggle.com/datasets/grassknoted/asl-alphabet) for dataset licensing and attribution requirements. Third-party datasets, model weights, and libraries remain subject to their respective terms. This README does not grant additional rights to redistribute them.
+The original source code of SignLearn AI is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+The ASL Alphabet dataset and its sample images are subject to their original GPL-2.0 license.
+
+Third-party assets and pretrained weights remain subject to their respective license terms.
 
 ---
 
@@ -878,17 +882,6 @@ A software license for this repository has not yet been confirmed. Refer to the 
 | Smallest Model | 4.97 MiB (Custom CNN) |
 | Shortest Training Pipeline | 20.66 min (MobileNetV2) |
 
-## 📝 License
-
-The original source code of SignLearn AI is licensed
-under the MIT License. See the [LICENSE](LICENSE)
-file for details.
-
-The ASL Alphabet dataset and its sample images are
-subject to their original GPL-2.0 license.
-
-Third-party assets and pretrained weights remain
-subject to their respective license terms.
 </div>
 
 ---
