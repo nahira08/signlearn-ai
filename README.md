@@ -7,6 +7,7 @@
 [![Keras](https://img.shields.io/badge/Keras-API-red?logo=keras&logoColor=white)](https://keras.io/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Kaggle](https://img.shields.io/badge/Kaggle-ASL%20Alphabet-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/grassknoted/asl-alphabet)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <div align="center">
   <img src="https://img.shields.io/badge/Test%20Accuracy-99.72%25-brightgreen" alt="Best test accuracy">
@@ -877,6 +878,17 @@ A software license for this repository has not yet been confirmed. Refer to the 
 | Smallest Model | 4.97 MiB (Custom CNN) |
 | Shortest Training Pipeline | 20.66 min (MobileNetV2) |
 
+## 📝 License
+
+The original source code of SignLearn AI is licensed
+under the MIT License. See the [LICENSE](LICENSE)
+file for details.
+
+The ASL Alphabet dataset and its sample images are
+subject to their original GPL-2.0 license.
+
+Third-party assets and pretrained weights remain
+subject to their respective license terms.
 </div>
 
 ---
